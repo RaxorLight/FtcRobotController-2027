@@ -14,7 +14,7 @@ public class ShooterTestAuto extends OpMode {
 //    DcMotor backRight = hardwareMap.get(DcMotor.class, "backRight");
     private DcMotor shooter = null;
     private DcMotor intake = null;
-    double shooterPower = 0.6;
+    double shooterPower = 0.68;
 
     @Override
     public void init() {

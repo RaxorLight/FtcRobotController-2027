@@ -3,19 +3,29 @@ package org.firstinspires.ftc.teamcode;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 import com.qualcomm.robotcore.hardware.DcMotor;
+import com.qualcomm.robotcore.hardware.Servo;
 
 @TeleOp
 public class TeleOpCode extends OpMode {
 
-    DcMotor frontLeft = hardwareMap.get(DcMotor.class,"frontLeft");
-    DcMotor frontRight = hardwareMap.get(DcMotor.class,"frontRight");
-    DcMotor backLeft = hardwareMap.get(DcMotor.class,"backLeft");
-    DcMotor backRight = hardwareMap.get(DcMotor.class,"backRight");
-    DcMotor shooter = hardwareMap.get(DcMotor.class,"shooter");
-    DcMotor intake = hardwareMap.get(DcMotor.class,"intake");
+    public DcMotor frontLeft = null;
+    public DcMotor frontRight = null;
+    public DcMotor backLeft = null;
+    public DcMotor backRight = null;
+    public DcMotor shooter = null;
+    public DcMotor intake = null;
+    public Servo gate = null;
 
     @Override
     public void init() {
+        frontLeft = hardwareMap.get(DcMotor.class,"frontLeft");
+        frontRight = hardwareMap.get(DcMotor.class,"frontRight");
+        backLeft = hardwareMap.get(DcMotor.class,"backLeft");
+        backRight = hardwareMap.get(DcMotor.class,"backRight");
+        shooter = hardwareMap.get(DcMotor.class,"shooter");
+        intake = hardwareMap.get(DcMotor.class,"intake");
+
+        gate = hardwareMap.get(Servo.class, "gate");
 
         frontLeft.setDirection(DcMotor.Direction.REVERSE);
         backLeft.setDirection(DcMotor.Direction.REVERSE);
@@ -36,6 +46,7 @@ public class TeleOpCode extends OpMode {
 
         if (gamepad1.right_bumper) {
             intake.setPower(0.5);
+            shooter.setPower(0.5);
         } else if (gamepad1.left_bumper) {
             intake.setPower(-0.5);
         } else {
@@ -43,13 +54,19 @@ public class TeleOpCode extends OpMode {
         }
 
         if (gamepad1.right_trigger > 0) {
-            shooter.setPower(gamepad1.right_trigger * 0.8);
+            shooter.setPower(gamepad1.right_trigger * 0.65);
         } else if  (gamepad1.left_trigger > 0) {
             shooter.setPower(gamepad1.left_trigger * -0.3);
         } else {
             shooter.setPower(0);
         }
         telemetry.update();
+
+        if (gamepad1.a) {
+            gate.setPosition(0);
+        } else {
+            gate.setPosition(0.5);
+        }
     }
 }
 
