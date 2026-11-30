@@ -36,37 +36,42 @@ public class TeleOpCode extends OpMode {
 
     @Override
     public void loop() {
+
+        // mecanum drive
         double y = -gamepad1.left_stick_y;
         double x = gamepad1.left_stick_x;
         double rx = gamepad1.right_stick_x;
-        frontLeft.setPower((y + x + rx)* 0.8);
-        backLeft.setPower((y - x + rx)* 0.8);
-        frontRight.setPower((y - x - rx)* 0.8);
-        backRight.setPower((y + x - rx)*0.8);
 
-        if (gamepad1.right_bumper) {
+        // set motor power based on joystick values
+        frontLeft.setPower((y + x + rx) * 0.8);
+        backLeft.setPower((y - x + rx) * 0.8);
+        frontRight.setPower((y - x - rx) * 0.8);
+        backRight.setPower((y + x - rx) * 0.8);
+
+        if (gamepad1.right_bumper) { // run intake and run shooter backward to counteract ball
             intake.setPower(0.5);
-            shooter.setPower(0.5);
-        } else if (gamepad1.left_bumper) {
+            shooter.setPower(-0.5); // remove this when gate works
+        } else if (gamepad1.left_bumper) { // intake backwards when
             intake.setPower(-0.5);
         } else {
             intake.setPower(0);
         }
 
-        if (gamepad1.right_trigger > 0) {
+        if (gamepad1.right_trigger > 0) { // run shooter based on right trigger value
             shooter.setPower(gamepad1.right_trigger * 0.65);
-        } else if  (gamepad1.left_trigger > 0) {
+        } else if  (gamepad1.left_trigger > 0) { // run shooter backwards based on left trigger value
             shooter.setPower(gamepad1.left_trigger * -0.3);
         } else {
             shooter.setPower(0);
         }
-        telemetry.update();
 
-        if (gamepad1.a) {
+        if (gamepad1.a) { // test gate and make it automatic w/ shooter when it works
             gate.setPosition(0);
         } else {
             gate.setPosition(0.5);
         }
+
+        telemetry.update();
     }
 }
 
