@@ -50,7 +50,7 @@ public class TeleOpCode extends OpMode {
 
         if (gamepad1.right_bumper) { // run intake and run shooter backward to counteract ball
             intake.setPower(0.5);
-            shooter.setPower(-0.5); // remove this when gate works
+            // shooter.setPower(-0.5); // remove this when gate works
         } else if (gamepad1.left_bumper) { // intake backwards when
             intake.setPower(-0.5);
         } else {
