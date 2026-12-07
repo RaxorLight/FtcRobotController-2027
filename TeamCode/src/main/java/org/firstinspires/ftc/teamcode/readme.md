@@ -20,7 +20,7 @@ shall touch this file except for Quan, S-hub, and Huy
     0.1 to the whole TeleOp or Autonomous version. In addition, it is possible to have
     duplicate files for the same piece of code. In this case, we will call a meeting and discuss
     on how to merge the two files. Please make sure to also add whether it is development or 
-    production, and autonomous or teleop (robot centric/field centric). 
+    production, and autonomous or teleop (robot centric/field centric). In this case _ means . or /
     ## MUST READ
         For naming your file, please follow this format:
         nameoffile_version_#_date_yourname_production or development.java
@@ -68,6 +68,11 @@ If the code passes all of these requirements, you may put it in the CORRECT fold
 
 ## Version updates
 When updating a production/developement version, be sure to tell ALL team members and coaches about
-the update to avoid confusion. Also, commit the code to developement before you stop and leave.
+the update to avoid confusion. Also, commit the code to development before you stop and leave.
 ## Cherry
 You better follow these rules or WE will jump your new house and send you to under the bridge.
+## Pushing vs Commit
+Commit only saves the code that you have written to your own computer's storage, while
+pushing saves all of that code to a remote server like GitHub or GitLab for everyone to see.
+The shortcut for this on your WINDOWS computer is: Ctrl + K for commit, and Ctrl + Shift + K
+for push.
