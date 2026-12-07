@@ -1,131 +1,73 @@
-## TeamCode Module
+## Readme
 
 Welcome!
 
-This module, TeamCode, is the place where you will write/paste the code for your team's
-robot controller App. This module is currently empty (a clean slate) but the
-process for adding OpModes is straightforward.
+This is the Readme, in which there are hardware configurations as well as the instructions for how
+to name and code properly. Please read everything carefully!
 
-## Creating your own OpModes
+## Instructions
+The Readme is a list of all the configurations and the guidelines of how to manage and code
+everything. To code with hardware specifications, please ONLY refer to this sheet, as it will be 
+the only one that will be constantly updated. This page is for use for both TeleOp and Auto. No one
+shall touch this file except for Quan, S-hub, and Huy
 
-The easiest way to create your own OpMode is to copy a Sample OpMode and make it your own.
-
-Sample opmodes exist in the FtcRobotController module.
-To locate these samples, find the FtcRobotController module in the "Project/Android" tab.
-
-Expand the following tree elements:
- FtcRobotController/java/org.firstinspires.ftc.robotcontroller/external/samples
-
-### Naming of Samples
-
-To gain a better understanding of how the samples are organized, and how to interpret the
-naming system, it will help to understand the conventions that were used during their creation.
-
-These conventions are described (in detail) in the sample_conventions.md file in this folder.
-
-To summarize: A range of different samples classes will reside in the java/external/samples.
-The class names will follow a naming convention which indicates the purpose of each class.
-The prefix of the name will be one of the following:
-
-Basic:  	This is a minimally functional OpMode used to illustrate the skeleton/structure
-            of a particular style of OpMode.  These are bare bones examples.
-
-Sensor:    	This is a Sample OpMode that shows how to use a specific sensor.
-            It is not intended to drive a functioning robot, it is simply showing the minimal code
-            required to read and display the sensor values.
-
-Robot:	    This is a Sample OpMode that assumes a simple two-motor (differential) drive base.
-            It may be used to provide a common baseline driving OpMode, or
-            to demonstrate how a particular sensor or concept can be used to navigate.
-
-Concept:	This is a sample OpMode that illustrates performing a specific function or concept.
-            These may be complex, but their operation should be explained clearly in the comments,
-            or the comments should reference an external doc, guide or tutorial.
-            Each OpMode should try to only demonstrate a single concept so they are easy to
-            locate based on their name.  These OpModes may not produce a drivable robot.
-
-After the prefix, other conventions will apply:
-
-* Sensor class names are constructed as:    Sensor - Company - Type
-* Robot class names are constructed as:     Robot - Mode - Action - OpModetype
-* Concept class names are constructed as:   Concept - Topic - OpModetype
-
-Once you are familiar with the range of samples available, you can choose one to be the
-basis for your own robot.  In all cases, the desired sample(s) needs to be copied into
-your TeamCode module to be used.
-
-This is done inside Android Studio directly, using the following steps:
-
- 1) Locate the desired sample class in the Project/Android tree.
-
- 2) Right click on the sample class and select "Copy"
-
- 3) Expand the  TeamCode/java folder
-
- 4) Right click on the org.firstinspires.ftc.teamcode folder and select "Paste"
-
- 5) You will be prompted for a class name for the copy.
-    Choose something meaningful based on the purpose of this class.
-    Start with a capital letter, and remember that there may be more similar classes later.
-
-Once your copy has been created, you should prepare it for use on your robot.
-This is done by adjusting the OpMode's name, and enabling it to be displayed on the
-Driver Station's OpMode list.
-
-Each OpMode sample class begins with several lines of code like the ones shown below:
-
-```
- @TeleOp(name="Template: Linear OpMode", group="Linear Opmode")
- @Disabled
-```
-
-The name that will appear on the driver station's "opmode list" is defined by the code:
- ``name="Template: Linear OpMode"``
-You can change what appears between the quotes to better describe your opmode.
-The "group=" portion of the code can be used to help organize your list of OpModes.
-
-As shown, the current OpMode will NOT appear on the driver station's OpMode list because of the
-  ``@Disabled`` annotation which has been included.
-This line can simply be deleted , or commented out, to make the OpMode visible.
+## Naming
+    Each file starts with version 0.1. For each new change, please resave the file
+    and add 0.1 to the file name. For example, if you had shooter_0_3_11_26_Cherry, rename the 
+    file like shooter_0_4_11_27_Cherry, with the date being whatever the day it was when you 
+    modified the code. Every time we hit a version# such as 1.0 or 2.0, we will check through 
+    all the code and see the progress that we have made so far. Every time we do this, we add 
+    0.1 to the whole TeleOp or Autonomous version. In addition, it is possible to have
+    duplicate files for the same piece of code. In this case, we will call a meeting and discuss
+    on how to merge the two files. Please make sure to also add whether it is development or 
+    production, and autonomous or teleop (robot centric/field centric). 
+    ## MUST READ
+        For naming your file, please follow this format:
+        nameoffile_version_#_date_yourname_production or development.java
+        Example:
+        Shooter_0_1_11_26_Cherry_development.java, where Shooter is the name of the file,
+        0_1 is the version number, 11_26 is the date,_production is current
+        status of code, and _Cherry is the name.
 
 
+## Spec Sheet-Configuration(Control Hub)
+//Front end of robot is the intake
+Motor Port 0-Front Left Motor; frontLeft
+Motor Port 1-Front Right Motor; frontRight
+Motor Port 2- Back Left Motor; backLeft
+Motor Port 3-Back Right Motor; backRight
 
-## ADVANCED Multi-Team App management:  Cloning the TeamCode Module
+## Spec Sheet-Configuration(Expansion Hub)
+Motor Port 0-Intake
+Motor Port 1-Shooter
 
-In some situations, you have multiple teams in your club and you want them to all share
-a common code organization, with each being able to *see* the others code but each having
-their own team module with their own code that they maintain themselves.
+## File management
+The repository is set up as such that there is a production(completed/tested) version and a 
+development(nontested/in progress) version. There will be an autonomous and Teleop folder for 
+each of them, please make sure that you put them in the correct spots.
+For TeleOp specifically, there will be a FieldCentric and RobotCentric
+Folder, which must also be followed through with. All of these folders are located in
+master folder "Java", not java generated. Then, go to org.firstinspires.ftc.teamcode
 
-In this situation, you might wish to clone the TeamCode module, once for each of these teams.
-Each of the clones would then appear along side each other in the Android Studio module list,
-together with the FtcRobotController module (and the original TeamCode module).
+## Development -> Production Checklist
+This is the checklist that MUST be followed in order for a piece of code to be transitioned from 
+Development to Production...
 
-Selective Team phones can then be programmed by selecting the desired Module from the pulldown list
-prior to clicking to the green Run arrow.
+__ Is the code working with the robot? 
+__Has it been extensively tested and CONFIRMED with the hardware team to be working?
+__Has the hardware team given YOU the say-so that the code looks good?
+__Have you checked with software lead about the code's overall structure/format?
+__Has the file been named correctly?
+__Has the driver been happy with the performance of the code? Have they requested anything to be 
+added/removed?
+__Have you commented on the file about what the code does, and what YOU have done to make it
+work?
+__Have you sent a video to the of the robot with your code to the coach to prove that it is working?
 
-Warning:  This is not for the inexperienced Software developer.
-You will need to be comfortable with File manipulations and managing Android Studio Modules.
-These changes are performed OUTSIDE of Android Studios, so close Android Studios before you do this.
- 
-Also.. Make a full project backup before you start this :)
+If the code passes all of these requirements, you may put it in the CORRECT folder in the Production
 
-To clone TeamCode, do the following:
-
-Note: Some names start with "Team" and others start with "team".  This is intentional.
-
-1)  Using your operating system file management tools, copy the whole "TeamCode"
-    folder to a sibling folder with a corresponding new name, eg: "Team0417".
-
-2)  In the new Team0417 folder, delete the TeamCode.iml file.
-
-3)  the new Team0417 folder, rename the "src/main/java/org/firstinspires/ftc/teamcode" folder
-    to a matching name with a lowercase 'team' eg:  "team0417".
-
-4)  In the new Team0417/src/main folder, edit the "AndroidManifest.xml" file, change the line that contains
-         package="org.firstinspires.ftc.teamcode"
-    to be
-         package="org.firstinspires.ftc.team0417"
-
-5)  Add:    include ':Team0417' to the "/settings.gradle" file.
-    
-6)  Open up Android Studios and clean out any old files by using the menu to "Build/Clean Project""
+## Version updates
+When updating a production/developement version, be sure to tell ALL team members and coaches about
+the update to avoid confusion. Also, commit the code to developement before you stop and leave.
+## Cherry
+You better follow these rules or WE will jump your new house and send you to under the bridge.
