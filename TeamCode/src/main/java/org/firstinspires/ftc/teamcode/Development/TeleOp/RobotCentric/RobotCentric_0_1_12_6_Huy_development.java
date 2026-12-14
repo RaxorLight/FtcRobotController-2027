@@ -74,7 +74,7 @@ public class RobotCentric_0_1_12_6_Huy_development extends OpMode {
         if (gamepad1.right_trigger > 0) { // run shooter based on right trigger value
             cur_target_velocity = gamepad1.right_trigger * 1400;
         } else if  (gamepad1.left_trigger > 0) { // run shooter backwards based on left trigger value
-            cur_target_velocity = gamepad1.right_trigger * -800;
+            shooter.setPower(gamepad1.left_trigger * -0.5);
         } else {
             cur_target_velocity = 0;;
         }
