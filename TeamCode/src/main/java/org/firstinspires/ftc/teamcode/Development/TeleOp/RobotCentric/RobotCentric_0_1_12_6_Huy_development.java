@@ -3,6 +3,8 @@ package org.firstinspires.ftc.teamcode.Development.TeleOp.RobotCentric;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 import com.qualcomm.robotcore.hardware.DcMotor;
+import com.qualcomm.robotcore.hardware.DcMotorEx;
+import com.qualcomm.robotcore.hardware.PIDFCoefficients;
 import com.qualcomm.robotcore.hardware.Servo;
 
 @TeleOp
@@ -12,9 +14,13 @@ public class RobotCentric_0_1_12_6_Huy_development extends OpMode {
     public DcMotor frontRight = null;
     public DcMotor backLeft = null;
     public DcMotor backRight = null;
-    public DcMotor shooter = null;
+    public DcMotorEx shooter = null;
     public DcMotor intake = null;
     public Servo gate = null;
+
+    double P = 52.3031;
+    double F = 14.2475;
+    double cur_target_velocity;
 
     @Override
     public void init() {
@@ -23,7 +29,7 @@ public class RobotCentric_0_1_12_6_Huy_development extends OpMode {
         frontRight = hardwareMap.get(DcMotor.class,"frontRight");
         backLeft = hardwareMap.get(DcMotor.class,"backLeft");
         backRight = hardwareMap.get(DcMotor.class,"backRight");
-        shooter = hardwareMap.get(DcMotor.class,"shooter");
+        shooter = hardwareMap.get(DcMotorEx.class,"shooter");
         intake = hardwareMap.get(DcMotor.class,"intake");
 
         //servo
@@ -34,6 +40,11 @@ public class RobotCentric_0_1_12_6_Huy_development extends OpMode {
         backLeft.setDirection(DcMotor.Direction.REVERSE);
         shooter.setDirection(DcMotor.Direction.REVERSE);
         intake.setDirection(DcMotor.Direction.REVERSE);
+
+        shooter.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
+
+        PIDFCoefficients pidfCoefficients = new PIDFCoefficients(P, 0, 0, F);
+        shooter.setPIDFCoefficients(DcMotor.RunMode.RUN_USING_ENCODER, pidfCoefficients);
 
     }
 
@@ -61,11 +72,11 @@ public class RobotCentric_0_1_12_6_Huy_development extends OpMode {
         }
 
         if (gamepad1.right_trigger > 0) { // run shooter based on right trigger value
-            shooter.setPower(gamepad1.right_trigger * 0.65);
+            cur_target_velocity = gamepad1.right_trigger * 1400;
         } else if  (gamepad1.left_trigger > 0) { // run shooter backwards based on left trigger value
-            shooter.setPower(gamepad1.left_trigger * -0.3);
+            cur_target_velocity = gamepad1.right_trigger * -800;
         } else {
-            shooter.setPower(0);
+            cur_target_velocity = 0;;
         }
 
         if (gamepad1.a) { // test gate and make it automatic w/ shooter when it works
@@ -73,6 +84,15 @@ public class RobotCentric_0_1_12_6_Huy_development extends OpMode {
         } else {
             gate.setPosition(1);
         }
+
+        PIDFCoefficients pidfCoefficients = new PIDFCoefficients(P, 0, 0, F);
+        shooter.setPIDFCoefficients(DcMotor.RunMode.RUN_USING_ENCODER, pidfCoefficients);
+
+        double cur_velocity = shooter.getVelocity();
+        shooter.setVelocity(cur_target_velocity);
+
+        telemetry.addData("Target Shooter Velocity", cur_target_velocity);
+        telemetry.addData("Current Shooter Velocity", "%.2f", cur_velocity);
 
         telemetry.update();
     }
