@@ -21,6 +21,7 @@ public class RobotCentric_0_1_12_6_Huy_development extends OpMode {
     double P = 52.3031;
     double F = 14.2475;
     double cur_target_velocity;
+    double cur_velocity;
 
     @Override
     public void init() {
@@ -62,6 +63,12 @@ public class RobotCentric_0_1_12_6_Huy_development extends OpMode {
         frontRight.setPower((y - x - rx) * 0.9);
         backRight.setPower((y + x - rx) * 0.9);
 
+        PIDFCoefficients pidfCoefficients = new PIDFCoefficients(P, 0, 0, F);
+        shooter.setPIDFCoefficients(DcMotor.RunMode.RUN_USING_ENCODER, pidfCoefficients);
+
+        cur_velocity = shooter.getVelocity();
+        shooter.setVelocity(cur_target_velocity);
+
         if (gamepad1.right_bumper) { // run intake and run shooter backward to counteract ball
             intake.setPower(0.8);
             // shooter.setPower(-0.5); // remove this when gate works
@@ -72,24 +79,26 @@ public class RobotCentric_0_1_12_6_Huy_development extends OpMode {
         }
 
         if (gamepad1.right_trigger > 0) { // run shooter based on right trigger value
-            cur_target_velocity = gamepad1.right_trigger * 1400; // adjust when need to change rpm
+            cur_target_velocity = gamepad1.right_trigger * 1525; // adjust when need to change rpm
         } else if  (gamepad1.left_trigger > 0) { // run shooter backwards based on left trigger value
             shooter.setPower(gamepad1.left_trigger * -0.5);
         } else {
-            cur_target_velocity = 0;;
+            cur_target_velocity = 0;
         }
 
-        if (gamepad1.a) { // test gate and make it automatic w/ shooter when it works
+//        if (gamepad1.a) { // test gate and make it automatic w/ shooter when it works
+//            gate.setPosition(0.3);
+//        } else {
+//            gate.setPosition(1);
+//        }
+
+        if (cur_target_velocity == 0) {
+            gate.setPosition(1);
+        } else if (cur_velocity > cur_target_velocity * 0.95) {
             gate.setPosition(0.3);
         } else {
             gate.setPosition(1);
         }
-
-        PIDFCoefficients pidfCoefficients = new PIDFCoefficients(P, 0, 0, F);
-        shooter.setPIDFCoefficients(DcMotor.RunMode.RUN_USING_ENCODER, pidfCoefficients);
-
-        double cur_velocity = shooter.getVelocity();
-        shooter.setVelocity(cur_target_velocity);
 
         telemetry.addData("Target Shooter Velocity", cur_target_velocity);
         telemetry.addData("Current Shooter Velocity", "%.2f", cur_velocity);
