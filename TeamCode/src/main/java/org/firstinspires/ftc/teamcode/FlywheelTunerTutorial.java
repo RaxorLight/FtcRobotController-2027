@@ -17,8 +17,8 @@ public class FlywheelTunerTutorial extends OpMode {
 
     double curTargetVelocity = highVelocity;
 
-    double F = 52.3031;
-    double P = 14.2475;
+    double F = 0;
+    double P = 0;
 
     double[] stepSizes = {10.0, 1.0, 0.1, 0.001, 0.0001};
 

@@ -1,3 +1,9 @@
+/*
+12/6/26
+Version 0.5
+Status: Development
+ */
+
 package org.firstinspires.ftc.teamcode.Development.TeleOp.RobotCentric;
 
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
@@ -15,7 +21,7 @@ import org.firstinspires.ftc.teamcode.Libraries.GoBildaPinpointDriver;
 
 import java.util.Locale;
 
-@TeleOp
+@TeleOp(name = "Robot Centric")
 public class RobotCentric_0_1_12_6_Huy_development extends OpMode {
 
     public DcMotor frontLeft = null;
@@ -30,7 +36,7 @@ public class RobotCentric_0_1_12_6_Huy_development extends OpMode {
     double F = 14.2475;
     double cur_target_velocity;
     double cur_velocity;
-
+    double speed_multiplier = 0.6;
     GoBildaPinpointDriver odo;
     double oldTime = 0;
 
@@ -79,10 +85,10 @@ public class RobotCentric_0_1_12_6_Huy_development extends OpMode {
         double rx = gamepad1.right_stick_x;
 
         // set motor power based on joystick values
-        frontLeft.setPower((y + x + rx) * 0.9);
-        backLeft.setPower((y - x + rx) * 0.9);
-        frontRight.setPower((y - x - rx) * 0.9);
-        backRight.setPower((y + x - rx) * 0.9);
+        frontLeft.setPower((y + x + rx) * speed_multiplier);
+        backLeft.setPower((y - x + rx) * speed_multiplier);
+        frontRight.setPower((y - x - rx) * speed_multiplier);
+        backRight.setPower((y + x - rx) * speed_multiplier);
 
         PIDFCoefficients pidfCoefficients = new PIDFCoefficients(P, 0, 0, F);
         shooter.setPIDFCoefficients(DcMotor.RunMode.RUN_USING_ENCODER, pidfCoefficients);
@@ -115,7 +121,7 @@ public class RobotCentric_0_1_12_6_Huy_development extends OpMode {
 
         if (cur_target_velocity == 0) { // close gate if current target velocity is 0
             gate.setPosition(1);
-        } else if (cur_velocity > cur_target_velocity * 0.95) { // open gate a little bit before it hits target
+        } else if (cur_velocity > cur_target_velocity * 0.97) { // open gate a little bit before it hits target
             gate.setPosition(0.3);
         } else {
             gate.setPosition(1);
