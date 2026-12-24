@@ -1,8 +1,9 @@
+
 /*
-12/21/26
+12/23/26
 Version 0.1
 Status: Development
-Huy
+Shubho
  */
 
 package org.firstinspires.ftc.teamcode.Development.Autonomous;
@@ -16,7 +17,7 @@ import com.qualcomm.robotcore.hardware.PIDFCoefficients;
 import com.qualcomm.robotcore.hardware.Servo;
 
 @Autonomous
-public class SingleTip_Auto extends LinearOpMode {
+public class Loader_2_0_1_12_23_Shubho_development extends LinearOpMode {
 
     private DcMotor frontLeft = null;
     private DcMotor frontRight = null;
@@ -32,7 +33,6 @@ public class SingleTip_Auto extends LinearOpMode {
     double cur_velocity;
     double speed_multiplier = 0.6;
 
-
     @Override
     public void runOpMode() throws InterruptedException {
         frontLeft = hardwareMap.get(DcMotor.class, "frontLeft");
@@ -42,7 +42,6 @@ public class SingleTip_Auto extends LinearOpMode {
         shooter = hardwareMap.get(DcMotorEx.class, "shooter");
         intake = hardwareMap.get(DcMotor.class, "intake");
 
-
         gate = hardwareMap.get(Servo.class, "gate");
 
         frontLeft.setDirection(DcMotorSimple.Direction.REVERSE);
@@ -50,43 +49,30 @@ public class SingleTip_Auto extends LinearOpMode {
         shooter.setDirection(DcMotorSimple.Direction.REVERSE);
         intake.setDirection(DcMotorSimple.Direction.REVERSE);
 
+        // Set drive motors to BRAKE so the robot stops cleanly between steps
+        frontLeft.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
+        frontRight.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
+        backLeft.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
+        backRight.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
 
         shooter.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
 
         PIDFCoefficients pidfCoefficients = new PIDFCoefficients(P, 0, 0, F);
         shooter.setPIDFCoefficients(DcMotor.RunMode.RUN_USING_ENCODER, pidfCoefficients);
 
+        telemetry.addData("Status", "Initialized and Ready");
+        telemetry.update();
+
         waitForStart();
 
-        // move backwards
-        drive(-1,0,0);
-        sleep(100);
-        stop_drive();
-
-        // begin shoot sequence
-        gate.setPosition(1);
-        shooter_power(1560);
-        sleep(7000);
-
-        gate.setPosition(0.3);
-        intake.setPower(0.8);
-        sleep(400);
-
-        gate.setPosition(1);
-        sleep(1000);
-
-        gate.setPosition(0.3);
-        intake.setPower(0.9);
-        sleep(2000);
-
-        gate.setPosition(1);
-        intake.setPower(0);
-
-        // start moving
         drive(0,1,0);
-        sleep(1100);
+        sleep( 350);
         stop_drive();
+        sleep(100)
+
+
     }
+    //. Strafe Right
 
     private void drive(double y, double x, double rx) {
         frontLeft.setPower((y + x + rx) * speed_multiplier);
@@ -101,13 +87,3 @@ public class SingleTip_Auto extends LinearOpMode {
         backLeft.setPower(0);
         backRight.setPower(0);
     }
-
-    private void shooter_power(double cur_target_velocity) {
-        PIDFCoefficients pidfCoefficients = new PIDFCoefficients(P, 0, 0, F);
-        shooter.setPIDFCoefficients(DcMotor.RunMode.RUN_USING_ENCODER, pidfCoefficients);
-
-        cur_velocity = shooter.getVelocity();
-        shooter.setVelocity(cur_target_velocity);
-
-    }
-}
