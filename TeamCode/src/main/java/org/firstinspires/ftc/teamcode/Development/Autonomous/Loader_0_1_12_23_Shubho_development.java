@@ -65,14 +65,14 @@ public class Loader_0_1_12_23_Shubho_development extends LinearOpMode {
 
         waitForStart();
 
-        drive(0,1,0);
-        sleep( 150);
+        drive(0, 1, 0);
+        sleep(150);
         stop_drive();
-        sleep(100)
+        sleep(100);
 
 
     }
-        //. Strafe Right
+    //. Strafe Right
 
     private void drive(double y, double x, double rx) {
         frontLeft.setPower((y + x + rx) * speed_multiplier);
@@ -87,3 +87,4 @@ public class Loader_0_1_12_23_Shubho_development extends LinearOpMode {
         backLeft.setPower(0);
         backRight.setPower(0);
     }
+}
