@@ -65,8 +65,8 @@ public class Loader_2_0_1_12_23_Shubho_development extends LinearOpMode {
 
         waitForStart();
 
-        drive(0, 1, 0);
-        sleep(350);
+        drive(0, -1, 0);
+        sleep(1200);
         stop_drive();
         sleep(100);
 

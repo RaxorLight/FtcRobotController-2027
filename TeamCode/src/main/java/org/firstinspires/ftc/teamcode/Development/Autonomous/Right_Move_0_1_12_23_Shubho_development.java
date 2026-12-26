@@ -65,8 +65,8 @@ public class Right_Move_0_1_12_23_Shubho_development extends LinearOpMode {
 
         waitForStart();
 
-        drive(0, -1, 0);
-        sleep(150);
+        drive(0, 1, 0);
+        sleep(400);
         stop_drive();
         sleep(100);
 

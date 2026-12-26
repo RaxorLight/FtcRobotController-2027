@@ -27,7 +27,7 @@ public class Single_Tip_Auto_0_1_12_23_Huy_development extends LinearOpMode {
 
     private Servo gate = null;
 
-    double P = 52.3031;
+    double P = 52.4;
     double F = 14.2475;
     double cur_velocity;
     double speed_multiplier = 0.6;
@@ -68,7 +68,7 @@ public class Single_Tip_Auto_0_1_12_23_Huy_development extends LinearOpMode {
         telemetry.addData("Status", "1 - Initial backup");
         telemetry.update();
         drive(-1, 0, 0);
-        sleep(250);
+        sleep(100);
         stop_drive();
         sleep(200);
 
@@ -76,7 +76,7 @@ public class Single_Tip_Auto_0_1_12_23_Huy_development extends LinearOpMode {
         telemetry.addData("Status", "2 - Spinning up flywheel");
         telemetry.update();
         gate.setPosition(1);
-        shooter_power(1530);
+        shooter_power(1525);
         sleep(7000);
 
         telemetry.addData("Status", "3 - First cycle");
@@ -112,7 +112,7 @@ public class Single_Tip_Auto_0_1_12_23_Huy_development extends LinearOpMode {
         telemetry.addData("Status", "6 - Driving backwards to park");
         telemetry.update();
         drive(-1, 0, 0);
-        sleep(1950);
+        sleep(2350);
         stop_drive();
         sleep(200);
 
