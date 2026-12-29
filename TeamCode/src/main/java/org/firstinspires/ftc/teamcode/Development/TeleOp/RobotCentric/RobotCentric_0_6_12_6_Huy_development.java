@@ -23,7 +23,7 @@ import org.firstinspires.ftc.teamcode.Testing.FlowerTest;
 import java.util.Locale;
 
 @TeleOp(name = "Robot Centric")
-public class RobotCentric_0_1_12_6_Huy_development extends OpMode {
+public class RobotCentric_0_6_12_6_Huy_development extends OpMode {
     public DcMotor frontLeft = null;
     public DcMotor frontRight = null;
     public DcMotor backLeft = null;
@@ -39,7 +39,7 @@ public class RobotCentric_0_1_12_6_Huy_development extends OpMode {
     double speed_multiplier = 0.6;
     GoBildaPinpointDriver odo;
     double oldTime = 0;
-    FlowerTest bench = new FlowerTest();
+    FlowerTest bench = new FlowerTest(); // Arm init
 
     @Override
     public void init() {
@@ -80,7 +80,8 @@ public class RobotCentric_0_1_12_6_Huy_development extends OpMode {
     @Override
     public void loop() {
         odo.update(); //update odometry values
-        if (gamepad1.a) {
+        if (gamepad1.a) //Arm control + range
+        {
             bench.setServoArm(0.86);
         }
         else {
