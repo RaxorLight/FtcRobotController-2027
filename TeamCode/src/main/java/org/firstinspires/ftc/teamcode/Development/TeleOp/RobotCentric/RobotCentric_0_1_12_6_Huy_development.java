@@ -18,12 +18,12 @@ import org.firstinspires.ftc.robotcore.external.navigation.DistanceUnit;
 import org.firstinspires.ftc.robotcore.external.navigation.Pose2D;
 import org.firstinspires.ftc.robotcore.external.navigation.UnnormalizedAngleUnit;
 import org.firstinspires.ftc.teamcode.Libraries.GoBildaPinpointDriver;
+import org.firstinspires.ftc.teamcode.Testing.FlowerTest;
 
 import java.util.Locale;
 
 @TeleOp(name = "Robot Centric")
 public class RobotCentric_0_1_12_6_Huy_development extends OpMode {
-
     public DcMotor frontLeft = null;
     public DcMotor frontRight = null;
     public DcMotor backLeft = null;
@@ -39,6 +39,7 @@ public class RobotCentric_0_1_12_6_Huy_development extends OpMode {
     double speed_multiplier = 0.6;
     GoBildaPinpointDriver odo;
     double oldTime = 0;
+    FlowerTest bench = new FlowerTest();
 
     @Override
     public void init() {
@@ -52,6 +53,7 @@ public class RobotCentric_0_1_12_6_Huy_development extends OpMode {
 
         //servo
         gate = hardwareMap.get(Servo.class, "gate");
+        bench.init(hardwareMap);
 
         // set direction
         frontLeft.setDirection(DcMotor.Direction.REVERSE);
@@ -78,7 +80,12 @@ public class RobotCentric_0_1_12_6_Huy_development extends OpMode {
     @Override
     public void loop() {
         odo.update(); //update odometry values
-
+        if (gamepad1.a) {
+            bench.setServoArm(0.86);
+        }
+        else {
+            bench.setServoArm((0.6));
+        }
         // mecanum drive
         double y = -gamepad1.left_stick_y;
         double x = gamepad1.left_stick_x;
@@ -127,11 +134,11 @@ public class RobotCentric_0_1_12_6_Huy_development extends OpMode {
             gate.setPosition(1);
         }
 
-        if (gamepad1.a){
+        if (gamepad1.x){
             odo.resetPosAndIMU(); //resets the position to 0 and recalibrates the IMU
         }
 
-        if (gamepad1.b){
+        if (gamepad1.y){
             odo.recalibrateIMU(); //recalibrates the IMU without resetting position
         }
 
