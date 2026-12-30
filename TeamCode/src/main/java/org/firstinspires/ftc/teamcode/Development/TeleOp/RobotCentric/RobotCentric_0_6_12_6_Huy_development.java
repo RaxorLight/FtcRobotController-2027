@@ -82,10 +82,10 @@ public class RobotCentric_0_6_12_6_Huy_development extends OpMode {
         odo.update(); //update odometry values
         if (gamepad1.a) //Arm control + range
         {
-            bench.setServoArm(1);
+            bench.setServoArm(0.647);
         }
         else {
-            bench.setServoArm((0.6));
+            bench.setServoArm((0.552));
         }
         // mecanum drive
         double y = -gamepad1.left_stick_y;
@@ -104,7 +104,7 @@ public class RobotCentric_0_6_12_6_Huy_development extends OpMode {
         cur_velocity = shooter.getVelocity();
         shooter.setVelocity(cur_target_velocity);
 
-        if (gamepad1.right_bumper) { // run intake and run shooter backward to counteract ball
+        if (gamepad1.right_bumper || gamepad1.a) { // run intake and run shooter backward to counteract ball
             intake.setPower(0.8);
             // shooter.setPower(-0.5); // remove this when gate works
         } else if (gamepad1.left_bumper) { // intake backwards when
