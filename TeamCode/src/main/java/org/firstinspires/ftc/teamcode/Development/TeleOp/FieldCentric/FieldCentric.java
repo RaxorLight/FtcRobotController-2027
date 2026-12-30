@@ -32,8 +32,8 @@ public class FieldCentric extends OpMode {
     public DcMotor intake = null;
     public Servo gate = null;
 
-    double P = 52.3031;
-    double F = 14.2475;
+    double P = 40.9014;
+    double F = 14.2524;
     double cur_target_velocity;
     double cur_velocity;
     double speed_multiplier = 0.6;

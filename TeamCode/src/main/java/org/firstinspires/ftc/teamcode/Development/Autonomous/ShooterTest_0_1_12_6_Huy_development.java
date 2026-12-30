@@ -18,8 +18,8 @@ public class ShooterTest_0_1_12_6_Huy_development extends OpMode {
     DcMotorEx shooter = null;
     DcMotor intake = null;
 
-    double P = 52.3031;
-    double F = 14.2475;
+    double P = 40.9014;
+    double F = 14.2524;
     double cur_velocity;
     double cur_target_velocity = 1540;
 

@@ -32,8 +32,8 @@ public class RobotCentric_0_6_12_6_Huy_development extends OpMode {
     public DcMotor intake = null;
     public Servo gate = null;
 
-    double P = 52.4;
-    double F = 14.2475;
+    double P = 40.9014;
+    double F = 14.2524;
     double cur_target_velocity;
     double cur_velocity;
     double speed_multiplier = 0.6;
