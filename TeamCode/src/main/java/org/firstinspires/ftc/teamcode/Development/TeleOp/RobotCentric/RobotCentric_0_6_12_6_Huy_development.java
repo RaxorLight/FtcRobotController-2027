@@ -82,7 +82,7 @@ public class RobotCentric_0_6_12_6_Huy_development extends OpMode {
         odo.update(); //update odometry values
         if (gamepad1.a) //Arm control + range
         {
-            bench.setServoArm(0.86);
+            bench.setServoArm(1);
         }
         else {
             bench.setServoArm((0.6));
